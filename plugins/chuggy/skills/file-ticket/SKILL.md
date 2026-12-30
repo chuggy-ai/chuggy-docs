@@ -16,7 +16,7 @@ Draft the brief from what the person said and what the repository shows:
 - the **acceptance**: how the change is verified;
 - the **constraints**: what not to touch.
 
-[A ticket](https://github.com/kasofsk/chuggy-docs/blob/main/docs/tickets.md)
+[A ticket](https://github.com/chuggy-ai/chuggy-docs/blob/main/docs/tickets.md)
 describes the brief's fields. Show the draft and file it once the person
 agrees.
 

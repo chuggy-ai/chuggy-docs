@@ -34,6 +34,6 @@ GitHub and on the site.
 A Claude Code plugin teaches an agent to set chuggy up and to file a ticket:
 
 ```sh
-claude plugin marketplace add https://github.com/kasofsk/chuggy-docs.git --sparse .claude-plugin plugins
+claude plugin marketplace add https://github.com/chuggy-ai/chuggy-docs.git --sparse .claude-plugin plugins
 claude plugin install chuggy@chuggy
 ```

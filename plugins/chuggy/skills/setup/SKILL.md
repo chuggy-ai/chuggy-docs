@@ -53,7 +53,7 @@ engine to offer on a Mac: Docker Desktop is untested (chuggy-darwin
 `README.md:207`), so do not suggest it.
 
 What a runner is, and how it registers, is in
-<https://github.com/kasofsk/chuggy-docs/blob/main/docs/runners.md>.
+<https://github.com/chuggy-ai/chuggy-docs/blob/main/docs/runners.md>.
 
 ## The chat host
 
