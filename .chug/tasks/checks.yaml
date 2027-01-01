@@ -1,0 +1,27 @@
+kind: script
+command:
+  - node
+  - -e
+  - |
+    const fs=require("fs"),p=require("path");
+    let b=0;
+    (function w(d){
+      for(const e of fs.readdirSync(d,{withFileTypes:1})){
+        if(e.name[0]===".")continue;
+        const f=p.join(d,e.name);
+        if(e.isDirectory())w(f);
+        else if(/\.md$/.test(e.name)){
+          const t=fs.readFileSync(f,"utf8");
+          let m,r=/\]\(([^)]+)\)/g;
+          while(m=r.exec(t)){
+            const l=m[1];
+            if(/^[a-z]+:|^#/i.test(l))continue;
+            if(!fs.existsSync(p.resolve(p.dirname(f),l.split("#")[0]))){
+              console.error(f+" -> "+l);
+              b=1
+            }
+          }
+        }
+      }
+    })(".");
+    process.exit(b)

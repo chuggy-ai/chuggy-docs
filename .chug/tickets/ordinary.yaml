@@ -1,0 +1,10 @@
+title: A change to the docs
+instructions: The form alone, for the list docs.
+dependencies: []
+workCycleLimit: 3
+work: works/worker.yaml
+evaluationPlan: plans/checks-and-review.yaml
+destination:
+  kind: repository
+  name: docs
+  finalizer: finalizing/merge.yaml

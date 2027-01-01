@@ -1,0 +1,1 @@
+An earlier task of this ticket ended before its work was published. That unfinished work, commit {{commit}} saved at {{ref}}, has been restored to your working directory, uncommitted. Read it before you continue: it may be incomplete or wrong.

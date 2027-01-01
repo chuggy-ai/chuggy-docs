@@ -1,0 +1,20 @@
+stages:
+  - key: Checks
+    evaluators:
+      - key: Checks
+        reevaluate: Always
+        performer:
+          kind: Runners
+          task:
+            workload: tasks/checks.yaml
+            requiredCapabilities: [shell, linux]
+            timeoutSeconds: 3600
+  - key: Review
+    evaluators:
+      - key: Review
+        reevaluate: OnChange
+        performer:
+          kind: Runners
+          task:
+            workload: tasks/reviewer.yaml
+            requiredCapabilities: [claude]

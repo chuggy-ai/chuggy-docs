@@ -1,0 +1,10 @@
+kind: agent
+agent:
+  kind: claude
+  model: opus
+  effort: medium
+  access: read
+  prompts: prompts/reviewer.yaml
+  skills: []
+  repository: { instructions: false, configuration: false }
+  arguments: []
