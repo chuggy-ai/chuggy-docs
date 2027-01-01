@@ -1,0 +1,13 @@
+kind: work
+system: [prompts/system/worker.md]
+work: prompts/work/work.md
+evaluationRework: prompts/work/evaluationRework.md
+finalizationRework: prompts/work/finalizationRework.md
+finding: prompts/work/finding.md
+attempt: prompts/work/attempt.md
+merged: prompts/work/merged.md
+conflict: prompts/work/conflict.md
+restored: prompts/work/restored.md
+unresolved: prompts/work/unresolved.md
+hookRefused: prompts/work/hookRefused.md
+resultMissing: prompts/work/resultMissing.md

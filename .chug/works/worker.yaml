@@ -1,0 +1,3 @@
+workload: tasks/worker.yaml
+requiredCapabilities: [claude, linux]
+hooks: []

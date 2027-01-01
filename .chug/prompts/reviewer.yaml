@@ -1,0 +1,4 @@
+kind: evaluation
+system: [prompts/system/reviewer.md]
+evaluation: prompts/evaluation/evaluation.md
+resultMissing: prompts/work/resultMissing.md
