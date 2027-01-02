@@ -1,42 +1,7 @@
-# chuggy docs
+# Chuggy docs
 
-> chuggy coordinates software work done by people and AI agents together: tickets in one graph, each run as jobs on machines you register, with your own model accounts. chuggy runs each stage of a project's change (the agent's work, then checks and reviews) as a job on one of the project's runners, machines registered with chuggy-linux on Linux, chuggy-darwin on a Mac or chuggy-windows on Windows. A job runs in a container of the image the project's configuration names, as uid 1000, with chuggy's runtime mounted read-only at /opt/chuggy and the repository checked out at /workspace/repository. A workload can name capabilities in place of an image, which a runner meets with an image of its own or on its own machine.
+> Chuggy is the project tracker that runs your agents. A ticket describes a piece of work. An agent does it on a machine of yours, checks, other agents and people evaluate it, and Chuggy merges it or opens a pull request.
 
-## Using chuggy
+- [Introduction](https://raw.githubusercontent.com/chuggy-ai/chuggy-docs/main/docs/index.md): what Chuggy is and the words it uses, a ticket's life, how to start, how to do the things people ask for most, and what an agent that helps someone should know.
 
-- [Introduction](https://raw.githubusercontent.com/kasofsk/chuggy-docs/main/docs/index.md): what chuggy is and the words it uses: workspace, project, repository, ticket, stage, job, runner, thread.
-- [Getting started](https://raw.githubusercontent.com/kasofsk/chuggy-docs/main/docs/getting-started.md): an invite, a project, connecting GitHub and its two apps, a configuration, a runner, filing a ticket by hand or in a thread, watching it, the inbox.
-- [A ticket](https://raw.githubusercontent.com/kasofsk/chuggy-docs/main/docs/tickets.md): the phases from Draft through Pending, Work, Evaluation and Finalization to Done, Escalated and Revoked, and who moves a ticket out of each; the brief's fields and an example brief; filing a ticket from a coding agent, tool by tool.
-- [Epics](https://raw.githubusercontent.com/kasofsk/chuggy-docs/main/docs/epics.md): a named set of tickets worked toward one end; its title, summary, description and visibility; progress, status and what it waits on outside; revisions and stale writes; filing a ticket into an epic; the console and the epic tools.
-- [A project's thread settings](https://raw.githubusercontent.com/kasofsk/chuggy-docs/main/docs/thread-settings.md): a project's North Star, standing rules, and its threads' model and effort; where they are set, their length bound, and where the North Star is handed.
-- [Runners](https://raw.githubusercontent.com/kasofsk/chuggy-docs/main/docs/runners.md): chuggy-linux, chuggy-darwin and chuggy-windows; a member's own runner, how a runner chooses its next job and a project's priority; registering with a token; a chat host, the machine your threads run on, and having your coding agent set one up; credentials stay on the machine, and several per agent: how each job's is chosen and how usage pauses them; what turning on `reportMetrics` reports.
-- [Running a ticket dispatcher from a thread](https://raw.githubusercontent.com/kasofsk/chuggy-docs/main/docs/dispatcher-thread.md): a member's thread dispatching a project's tickets on its member's behalf: the chat host settings it needs, the `queue.json` it keeps, a `dispatcher.mjs` script run as a restarted job that polls through the `chuggy` command, the wakes it handles, default rules, and what survives restarts.
-- [Tools for your coding agent](https://raw.githubusercontent.com/kasofsk/chuggy-docs/main/docs/tools.md): `chuggy-linux mcp` on Linux and `chuggy-darwin mcp` on a Mac serve the chuggy tools to Claude Code under your own sign-in; the reading tools, the authoring tools, the epic tools, the thread-settings and placement tools only your own agent has.
-- [Connect chuggy to Claude](https://raw.githubusercontent.com/kasofsk/chuggy-docs/main/docs/claude.md): adding chuggy's tools to Claude's apps as a custom connector with the client `chuggy-claude`, signing in, what to ask, and removing it.
-- [Access tokens](https://raw.githubusercontent.com/kasofsk/chuggy-docs/main/docs/access-tokens.md): a project access token in `CHUGGY_TOKEN` in place of a sign-in, for your own script run by launchd, cron or systemd: what a token is and who makes one, making one in Settings, using it, what it cannot do, expiry, and when it stops working.
-- [Configuration](https://raw.githubusercontent.com/kasofsk/chuggy-docs/main/docs/configuration.md): the file under `.chug/configurations/`: image, workloads, plans, finalizers and defaults; landings, and a person's approval as an evaluator; the published JSON Schema.
-
-## Jobs
-
-- [Jobs](https://raw.githubusercontent.com/kasofsk/chuggy-docs/main/docs/jobs/index.md): the terms (configuration, stage, check, job, workload, runner) and the page list.
-- [A job's container](https://raw.githubusercontent.com/kasofsk/chuggy-docs/main/docs/jobs/container.md): start, user, environment variables, checkout, passing variables from setup with CHUG_ENV, reading the project's repositories, mounts, network, size, lifetime.
-- [Jobs on the runner's machine](https://raw.githubusercontent.com/kasofsk/chuggy-docs/main/docs/jobs/host.md): workloads that name capabilities instead of an image, how to require an image a runner provides, and how a job run outside a container differs.
-- [The project's image](https://raw.githubusercontent.com/kasofsk/chuggy-docs/main/docs/jobs/image.md): what an image needs, how a configuration names it, how runners get it, a self-check and a starting Dockerfile.
-- [Docker in a job](https://raw.githubusercontent.com/kasofsk/chuggy-docs/main/docs/jobs/docker.md): the docker client, the runner's engine socket, mounting the checkout, networks, docker compose, and cleaning up.
-- [Build caches](https://raw.githubusercontent.com/kasofsk/chuggy-docs/main/docs/jobs/build-caches.md): baking dependencies into the image, owner volumes shared or per project, a cache service such as sccache with Redis, and BuildKit cache mounts, with each one's cost.
-- [Sizing a stage](https://raw.githubusercontent.com/kasofsk/chuggy-docs/main/docs/jobs/sizing.md): CPUs and memory per workload in a version 2 configuration and per stage in version 1, defaults and limits.
-
-## Repositories
-
-- [A repository's settings](https://raw.githubusercontent.com/kasofsk/chuggy-docs/main/docs/repository.md): the Workflow files setting that lets jobs change .github/workflows, a GitHub ruleset that protects the default branch, and landing through a merge queue.
-
-## Optional
-
-- [chuggy-linux README](https://github.com/kasofsk/chuggy-linux): installing, registering and configuring a Linux runner, including runner.json's engineSocket, images, volumes and their per-project scope, network, environment, per-pool limits, disk floor, memory budget and ceiling, and image cleanup.
-- [chuggy-darwin README](https://github.com/kasofsk/chuggy-darwin): installing, registering and configuring a Mac runner, which runs jobs in Colima's Linux VM.
-- [chuggy-windows README](https://github.com/kasofsk/chuggy-windows): installing, registering and configuring a Windows runner, which runs jobs in Docker Desktop's Linux containers.
-- [Configuration JSON Schema](https://app.chug.gy/api/v1/configuration-schema): every key a configuration file can hold.
-
-## Claude Code plugin
-
-A Claude Code plugin teaches an agent to set chuggy up and to file a ticket: `claude plugin marketplace add https://github.com/chuggy-ai/chuggy-docs.git --sparse .claude-plugin plugins`, then `claude plugin install chuggy@chuggy`.
+The `chug` command describes itself: `chug help` lists the commands, and `chug help <command>` gives one's arguments and options.
